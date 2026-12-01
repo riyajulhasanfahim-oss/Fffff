@@ -137,7 +137,7 @@
       };
     </script>
   </head>
-  <body style="background-color: #030814; margin: 0; padding: 0; overflow-x: hidden;">
+  <body style="background-color: #ffffff; margin: 0; padding: 0; overflow-x: hidden;">
     <div id="root"></div>
 
     <!-- RJ WORLD BD Premium Blue Hardware-Accelerated Opening Animation -->
@@ -444,6 +444,7 @@
         function dismiss() {
           if (dismissed) return;
           dismissed = true;
+          try { document.body.style.backgroundColor = '#ffffff'; } catch (e) {}
           const splash = document.getElementById('rj-splash-screen');
           if (!splash) return;
           splash.style.opacity = '0';
@@ -462,16 +463,16 @@
           }
         };
 
-        // Minimum display duration: exactly 3.0 seconds (3000ms) per user specification
+        // Minimum display duration: 1.8s smooth splash, dismissed promptly once app is ready
         setTimeout(function() {
           minTimePassed = true;
           if (appReady) {
             dismiss();
           }
-        }, 3000);
+        }, 1800);
 
-        // Fallback safety timeout (4000ms)
-        setTimeout(dismiss, 4000);
+        // Fallback safety timeout (3000ms)
+        setTimeout(dismiss, 3000);
 
         // Instant tap to skip
         const splashEl = document.getElementById('rj-splash-screen');

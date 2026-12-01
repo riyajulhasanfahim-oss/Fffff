@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from "react-router-dom";
-import { useEffect } from "react";
+import { Component, ErrorInfo, ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthProvider } from "./context/AuthContext";
 import { LanguageProvider } from "./components/common/LanguageProvider";
@@ -159,6 +159,39 @@ import ResellerSupport from "./pages/reseller/support/ResellerSupport";
 import { PrivateRoute, PublicRoute, VendorRoute, ResellerRoute, AdminRoute, UserPanelRoute, AccountStatusGuard } from "./components/ProtectedRoute";
 import SplashScreen from "./components/common/SplashScreen";
 
+class RootErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("App render error:", error, info);
+    if (typeof (window as any).dismissSplashScreen === "function") {
+      (window as any).dismissSplashScreen();
+    }
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
+          <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <h2 className="text-lg font-bold text-slate-900 mb-2">Something went wrong loading this view</h2>
+            <p className="text-sm text-slate-600 mb-5">Please reload the page to restore the marketplace preview.</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Reload Page
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   useEffect(() => {
     seedFirestoreInitialData();
@@ -175,6 +208,7 @@ export default function App() {
   }, []);
 
   return (
+    <RootErrorBoundary>
     <LanguageProvider>
       <AuthProvider>
         <SplashScreen />
@@ -494,5 +528,6 @@ export default function App() {
       </NotificationProvider>
     </AuthProvider>
     </LanguageProvider>
+    </RootErrorBoundary>
   );
 }

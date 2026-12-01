@@ -73,6 +73,18 @@ export default function ShopDomainWrapper({ children }: { children: React.ReactN
             setSubdomainSlug(targetSlug);
           }
 
+          // A0. Instant resolution for built-in demo stores (e.g. urban-thread, nova-smart-gear)
+          const matchedDemoStore = getDemoStoreByIdOrSlug(targetSlug);
+          if (matchedDemoStore && !isStoreDeletedFromCache(matchedDemoStore.id)) {
+            if (isMounted) {
+              setVendorId(matchedDemoStore.id);
+              setIsShopDomain(true);
+              setIsNotFound(false);
+              setLoading(false);
+            }
+            return;
+          }
+
           // A. Quick check in local caches for instant zero-latency rendering
           try {
             for (let i = 0; i < localStorage.length; i++) {

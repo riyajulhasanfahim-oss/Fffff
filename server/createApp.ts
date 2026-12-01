@@ -198,9 +198,12 @@ export const app = express();
 // Cloudflare Proxy & Reverse Proxy Support: trust cf-connecting-ip, x-forwarded-for, x-forwarded-proto
 app.set('trust proxy', true);
 
-// Normalize routes if Vercel serverless rewrite forwarded without /api prefix
+// Normalize routes if Vercel serverless rewrite forwarded without /api prefix (API/XHR only, never browser HTML navigation)
 app.use((req, res, next) => {
-  if (req.url.startsWith('/products') ||
+  const accept = String(req.headers.accept || '');
+  const isHtmlNav = req.method === 'GET' && accept.includes('text/html');
+  if (!isHtmlNav && (
+      req.url.startsWith('/products') ||
       req.url.startsWith('/stores') ||
       req.url.startsWith('/vendors') ||
       req.url.startsWith('/vendor_profiles') ||
@@ -223,7 +226,7 @@ app.use((req, res, next) => {
       req.url.startsWith('/admin') || 
       req.url.startsWith('/support') || 
       req.url.startsWith('/search') || 
-      req.url.startsWith('/upload-image')) {
+      req.url.startsWith('/upload-image'))) {
     req.url = '/api' + req.url;
   }
   next();
