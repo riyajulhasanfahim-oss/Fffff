@@ -117,6 +117,7 @@ import ResellerLogin from "./pages/reseller/ResellerLogin";
 
 // Components
 import BottomNavigation from "./components/layout/BottomNavigation";
+import PWAInstallBanner from "./components/common/PWAInstallBanner";
 
 import AdminLayout from "./layouts/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -517,6 +518,7 @@ export default function App() {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Routes>
+        <PWAInstallBanner />
         <BottomNavigation />
           </ShopDomainWrapper>
           </AccountStatusGuard>

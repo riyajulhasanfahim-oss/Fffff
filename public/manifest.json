@@ -3,6 +3,7 @@
   "short_name": "RJ World",
   "description": "RJ WORLD BD - Premier E-Commerce, Reselling & Multi-Vendor Marketplace in Bangladesh",
   "start_url": "/",
+  "scope": "/",
   "id": "/",
   "display": "standalone",
   "background_color": "#030814",
@@ -49,7 +50,7 @@
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

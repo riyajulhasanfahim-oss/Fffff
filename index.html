@@ -7,6 +7,7 @@
     <meta name="description" content="RJ WORLD BD - Premier E-Commerce, Reselling & Multi-Vendor Marketplace in Bangladesh" />
     <meta name="theme-color" content="#030814" />
     <meta name="application-name" content="RJ World" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="RJ World" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -57,8 +58,14 @@
     <link rel="icon" type="image/png" sizes="96x96" href="https://rjworldbd.com/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="https://rjworldbd.com/favicon-192x192.png" />
     <link rel="shortcut icon" type="image/png" href="https://rjworldbd.com/favicon-48x48.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://rjworldbd.com/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script data-cfasync="false">
+      window.__RJ_DEFERRED_PWA_PROMPT__ = null;
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        window.__RJ_DEFERRED_PWA_PROMPT__ = e;
+      });
+    </script>
 
     <!-- Open Graph / Search Engine & Social Identity -->
     <meta property="og:type" content="website" />
