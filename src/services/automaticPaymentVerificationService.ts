@@ -430,7 +430,7 @@ async function executeBusinessActionSafely(
       if (shareholderUserId && shareholderUserId !== 'guest') {
         const sharePercent = Number(req.contextData?.sharePercent || 1);
         const shareUnits = Number(req.contextData?.shareUnits || sharePercent);
-        const totalAmount = verifiedAmount || (sharePercent * 2000);
+        const totalAmount = verifiedAmount || (sharePercent * 5000);
         const applicationId = req.contextData?.applicationId || req.invoiceId || `RJ-SH-${shareholderUserId.slice(0, 6).toUpperCase()}-${now}`;
         const applicantName = req.contextData?.applicantName || req.contextData?.fullName || 'Shareholder Investor';
 
@@ -444,7 +444,7 @@ async function executeBusinessActionSafely(
           phone: req.contextData?.phone || senderNumber || '',
           email: req.contextData?.email || '',
           sharePercent,
-          sharePrice: 2000,
+          sharePrice: 5000,
           shareUnits,
           totalAmount,
           paymentMethod: normalizeMethod(req.paymentMethod),
@@ -467,7 +467,7 @@ async function executeBusinessActionSafely(
           const exPortfolio = await rtdbGet<any>(`shareholders/${shareholderUserId}/portfolio`);
           if (exPortfolio) {
             existingShares = Number(exPortfolio.activeSharesPercent) || 0;
-            existingCapital = Number(exPortfolio.portfolioValue) || (existingShares * 2000);
+            existingCapital = Number(exPortfolio.portfolioValue) || (existingShares * 5000);
           }
         } catch (_) {}
 
@@ -536,7 +536,7 @@ async function executeBusinessActionSafely(
             type: 'share_purchase_credit',
             status: 'verified',
             reference: applicationId,
-            notes: `Verified automatic share purchase of ${sharePercent}% at ৳2,000/1% rate via ${normalizeMethod(req.paymentMethod)}.`,
+            notes: `Verified automatic share purchase of ${sharePercent}% at ৳5,000/1% rate via ${normalizeMethod(req.paymentMethod)}.`,
             timestamp: now,
             createdBy: 'automatic_verification'
           };

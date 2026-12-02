@@ -229,7 +229,7 @@ export async function activateVerifiedShareholderInFirestore(params: {
   address?: string;
 }): Promise<boolean> {
   const now = Date.now();
-  const sharePrice = 2000;
+  const sharePrice = 5000;
 
   // Calculate cumulative approved share percentage and capital
   let cumulativeShares = params.sharePercent;
@@ -315,9 +315,9 @@ export async function activateVerifiedShareholderInFirestore(params: {
     phone: params.phone || params.payerMobile || '',
     email: params.email || '',
     sharePercent: params.sharePercent,
-    sharePrice: 2000,
+    sharePrice: 5000,
     shareUnits: params.sharePercent,
-    totalAmount: params.totalAmount || (params.sharePercent * 2000),
+    totalAmount: params.totalAmount || (params.sharePercent * 5000),
     paymentMethod: params.paymentMethod,
     transactionId: params.transactionId,
     payerMobile: params.payerMobile || '',
@@ -341,7 +341,7 @@ export async function activateVerifiedShareholderInFirestore(params: {
     approvedSharePercentage: cumulativeShares,
     totalAmountPaid: cumulativeValue,
     shareUnits: cumulativeShares,
-    pricePerShare: 2000,
+    pricePerShare: 5000,
     transactionId: params.transactionId,
     issueDate: now,
     status: 'Official Active Certificate',
@@ -381,7 +381,7 @@ export async function activateVerifiedShareholderInFirestore(params: {
         type: 'share_purchase_credit',
         status: 'verified',
         reference: params.applicationId,
-        notes: `Verified share purchase of ${params.sharePercent}% equity at ৳2,000/1% rate.`,
+        notes: `Verified share purchase of ${params.sharePercent}% equity at ৳5,000/1% rate.`,
         timestamp: now,
         createdBy: 'automatic_verification'
       };
@@ -635,9 +635,9 @@ export async function getAllShareholderApplicationsFromFirestore(): Promise<Shar
         phone: data.phone || data.mobile || data.payerMobile || '',
         email: data.email || '',
         sharePercent: Number(data.sharePercent || data.approvedSharePercentage || 1),
-        sharePrice: Number(data.sharePrice || 2000),
+        sharePrice: Number(data.sharePrice || 5000),
         shareUnits: Number(data.shareUnits || data.sharePercent || 1),
-        totalAmount: Number(data.totalAmount || data.verifiedPurchaseAmount || (Number(data.sharePercent || 1) * 2000)),
+        totalAmount: Number(data.totalAmount || data.verifiedPurchaseAmount || (Number(data.sharePercent || 1) * 5000)),
         paymentMethod: data.paymentMethod || 'Manual',
         transactionId: data.transactionId || 'N/A',
         payerMobile: data.payerMobile || data.phone || '',
@@ -680,9 +680,9 @@ export async function getAllShareholderApplicationsFromFirestore(): Promise<Shar
           phone: data.phone || data.mobile || data.payerMobile || '',
           email: data.email || '',
           sharePercent: Number(data.sharePercent || data.approvedSharePercentage || 1),
-          sharePrice: Number(data.sharePrice || 2000),
+          sharePrice: Number(data.sharePrice || 5000),
           shareUnits: Number(data.shareUnits || data.sharePercent || 1),
-          totalAmount: Number(data.totalAmount || data.verifiedPurchaseAmount || (Number(data.sharePercent || 1) * 2000)),
+          totalAmount: Number(data.totalAmount || data.verifiedPurchaseAmount || (Number(data.sharePercent || 1) * 5000)),
           paymentMethod: data.paymentMethod || 'Manual',
           transactionId: data.transactionId || 'N/A',
           payerMobile: data.payerMobile || data.phone || '',
@@ -737,7 +737,7 @@ export async function getAllShareholdersFromFirestore(): Promise<ShareholderPort
           userId: d.id,
           shareholderName: data.shareholderName || data.applicantName || data.fullName || data.name || 'Verified Shareholder',
           activeSharesPercent: Number(data.activeSharesPercent || data.sharePercent || 1),
-          portfolioValue: Number(data.portfolioValue || data.totalAmount || (Number(data.activeSharesPercent || data.sharePercent || 1) * 2000)),
+          portfolioValue: Number(data.portfolioValue || data.totalAmount || (Number(data.activeSharesPercent || data.sharePercent || 1) * 5000)),
           status: data.status || (data.isSuspended ? 'suspended' : 'active_shareholder'),
           lastVerifiedAt: data.lastVerifiedAt || data.verifiedAt || data.updatedAt || Date.now(),
           createdAt: data.createdAt || Date.now(),
@@ -778,7 +778,7 @@ export async function getAllShareholdersFromFirestore(): Promise<ShareholderPort
             userId: uId,
             shareholderName: data.applicantName || data.fullName || 'Verified Shareholder',
             activeSharesPercent: Number(data.sharePercent || 1),
-            portfolioValue: Number(data.totalAmount || (Number(data.sharePercent || 1) * 2000)),
+            portfolioValue: Number(data.totalAmount || (Number(data.sharePercent || 1) * 5000)),
             status: data.isSuspended ? 'suspended' : 'active_shareholder',
             lastVerifiedAt: data.verifiedAt || data.updatedAt || data.submissionTimestamp || Date.now(),
             createdAt: data.createdAt || data.submissionTimestamp || Date.now(),
@@ -826,7 +826,7 @@ export async function getAdminShareholderMetricsFromFirestore(): Promise<{
   apps.forEach(app => {
     const status = (app.status || app.paymentStatus || '').toLowerCase();
     const percent = Number(app.sharePercent) || 0;
-    const amount = Number(app.totalAmount) || (percent * 2000);
+    const amount = Number(app.totalAmount) || (percent * 5000);
 
     if (status === 'approved' || app.isShareholderActive === true) {
       approvedCount++;
@@ -853,11 +853,11 @@ export async function getAdminShareholderMetricsFromFirestore(): Promise<{
     totalApprovedSharePercent: totalApprovedShares,
     totalAuthorizedSharePercent: 40,
     remainingAvailableSharePercent: Math.max(0, 40 - totalApprovedShares),
-    totalVerifiedSharePayments: totalVerifiedPayments || (totalApprovedShares * 2000),
+    totalVerifiedSharePayments: totalVerifiedPayments || (totalApprovedShares * 5000),
     totalPendingPayments,
     totalApprovedCommissionLiabilities: 0,
     totalCommissionAlreadyPaid: 0,
-    pricePerPercent: 2000
+    pricePerPercent: 5000
   };
 }
 
@@ -869,7 +869,7 @@ export async function adminApproveShareholderInFirestore(app: SharePaymentDoc, a
   const targetAppId = app.applicationId || app.id;
   const targetUserId = app.userId;
   const percent = Number(app.sharePercent) || 1;
-  const sharePrice = 2000;
+  const sharePrice = 5000;
   const totalAmount = Number(app.totalAmount) || (percent * sharePrice);
 
   try {

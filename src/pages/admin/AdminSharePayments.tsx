@@ -180,7 +180,7 @@ export default function AdminSharePayments() {
             userId: record.userId,
             shareholderName: record.applicantName,
             activeSharesPercent: record.sharePercent,
-            portfolioValue: record.sharePercent * 2000,
+            portfolioValue: record.sharePercent * 5000,
             status: 'active_shareholder',
             lastVerifiedAt: now,
             updatedAt: now
@@ -191,9 +191,9 @@ export default function AdminSharePayments() {
             userId: record.userId,
             fullName: record.applicantName,
             approvedSharePercentage: record.sharePercent,
-            totalAmountPaid: record.totalAmount || (record.sharePercent * 2000),
+            totalAmountPaid: record.totalAmount || (record.sharePercent * 5000),
             shareUnits: record.sharePercent,
-            pricePerShare: 2000,
+            pricePerShare: 5000,
             transactionId: record.transactionId,
             issueDate: now,
             status: 'Official Active Certificate',
@@ -631,7 +631,7 @@ export default function AdminSharePayments() {
                 </div>
                 <div className="flex justify-between items-center pb-2 border-b border-slate-100">
                   <span className="text-slate-500">Rate per 1% Unit:</span>
-                  <span className="font-bold text-slate-800">৳2,000</span>
+                  <span className="font-bold text-slate-800">৳5,000</span>
                 </div>
                 <div className="flex justify-between items-center pb-2 border-b border-slate-100">
                   <span className="text-slate-500 font-bold">Total Payable Amount:</span>

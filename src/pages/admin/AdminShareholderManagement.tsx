@@ -224,7 +224,7 @@ export default function AdminShareholderManagement() {
             shareholderId: `RJ-SH-${app.userId.slice(0, 8).toUpperCase()}`,
             shareholderName: app.applicantName || app.fullName || 'Verified Shareholder',
             activeSharesPercent: Number(app.sharePercent || 1),
-            portfolioValue: Number(app.totalAmount || (Number(app.sharePercent || 1) * 2000)),
+            portfolioValue: Number(app.totalAmount || (Number(app.sharePercent || 1) * 5000)),
             status: app.isSuspended ? 'suspended' : 'active_shareholder',
             lastVerifiedAt: app.verifiedAt || app.updatedAt || app.submissionTimestamp || Date.now(),
             createdAt: app.createdAt || app.submissionTimestamp || Date.now(),
@@ -268,8 +268,8 @@ export default function AdminShareholderManagement() {
 
       const totalApprovedPercent = approvedApps.reduce((acc, a) => acc + (Number(a.sharePercent) || 0), 0);
       const remainingAvailablePercent = Math.max(0, totalAuthorizedPool - totalApprovedPercent);
-      const verifiedPaymentsTotal = totalApprovedPercent * 2000;
-      const pendingPaymentsTotal = pendingApps.reduce((acc, a) => acc + (Number(a.totalAmount) || (Number(a.sharePercent || 1) * 2000)), 0);
+      const verifiedPaymentsTotal = totalApprovedPercent * 5000;
+      const pendingPaymentsTotal = pendingApps.reduce((acc, a) => acc + (Number(a.totalAmount) || (Number(a.sharePercent || 1) * 5000)), 0);
       const commissionPaidTotal = withdrawalsList.filter(w => (w.status || '').toLowerCase() === 'paid').reduce((sum, w) => sum + (Number(w.amount) || 0), 0);
 
       const computedMetrics: Metrics = {
@@ -285,7 +285,7 @@ export default function AdminShareholderManagement() {
         totalPendingPayments: pendingPaymentsTotal,
         totalApprovedCommissionLiabilities: 0,
         totalCommissionAlreadyPaid: commissionPaidTotal,
-        pricePerPercent: 2000
+        pricePerPercent: 5000
       };
 
       setApplications(fetchedApps);
@@ -370,7 +370,7 @@ export default function AdminShareholderManagement() {
             userId: targetUserId,
             shareholderName: app.applicantName,
             activeSharesPercent: app.sharePercent,
-            portfolioValue: app.sharePercent * 2000,
+            portfolioValue: app.sharePercent * 5000,
             status: 'active_shareholder',
             lastVerifiedAt: now,
             updatedAt: now
@@ -381,9 +381,9 @@ export default function AdminShareholderManagement() {
             userId: targetUserId,
             fullName: app.applicantName,
             approvedSharePercentage: app.sharePercent,
-            totalAmountPaid: app.totalAmount || (app.sharePercent * 2000),
+            totalAmountPaid: app.totalAmount || (app.sharePercent * 5000),
             shareUnits: app.sharePercent,
-            pricePerShare: 2000,
+            pricePerShare: 5000,
             transactionId: app.transactionId,
             issueDate: now,
             status: 'Official Active Certificate',
@@ -933,7 +933,7 @@ export default function AdminShareholderManagement() {
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Verified Share Payments</span>
             <div className="text-xl font-black text-slate-900 mt-1">৳{metrics.totalVerifiedSharePayments?.toLocaleString()}</div>
-            <span className="text-[10px] text-slate-500">Paid capital @ ৳2,000/1%</span>
+            <span className="text-[10px] text-slate-500">Paid capital @ ৳5,000/1%</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
@@ -1957,7 +1957,7 @@ export default function AdminShareholderManagement() {
             <div className="space-y-4 text-xs">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Nominal Rate</span>
-                <div className="text-2xl font-black text-slate-900 mt-1">৳2,000 / 1% Share</div>
+                <div className="text-2xl font-black text-slate-900 mt-1">৳5,000 / 1% Share</div>
                 <p className="text-[11px] text-slate-500 mt-0.5">Fixed nominal pricing. Never changes silently without regulatory notification.</p>
               </div>
 

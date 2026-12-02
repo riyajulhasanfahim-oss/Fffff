@@ -302,7 +302,7 @@ export default function ShareholderDashboard() {
         const totalPaid = Number(
           fsPortfolio?.portfolioValue ||
           serverData?.summary?.totalAmountPaidForApprovedShares ||
-          (approvedSharePercent * 2000)
+          (approvedSharePercent * 5000)
         );
 
         const currentShareholderId = `RJ-SH-${user.uid.slice(0, 8).toUpperCase()}`;
@@ -588,7 +588,7 @@ export default function ShareholderDashboard() {
     }
 
     const additionalPercent = Math.max(1, Number(increaseShares) || 1);
-    const pricePerUnit = 2000;
+    const pricePerUnit = 5000;
     const additionalAmount = additionalPercent * pricePerUnit;
     const currentOwnedPercent = summary?.approvedSharePercentage || 1;
     const currentCapitalPaid = summary?.totalAmountPaidForApprovedShares || (currentOwnedPercent * pricePerUnit);
@@ -779,8 +779,8 @@ export default function ShareholderDashboard() {
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto">
               {language === 'bn' 
-                ? 'কোম্পানির শেয়ারহোল্ডার হয়ে বাৎসরিক ব্যবসায়িক শেয়ারিংয়ে অংশ নিতে মাত্র ২,০০০ টাকায় ১% শেয়ার কিনে আপনার আবেদন সম্পন্ন করুন।'
-                : 'Join RJ WORLD BD corporate equity ownership. Select your desired share percentage starting at ৳2,000 per 1% share to initiate an application.'}
+                ? 'কোম্পানির শেয়ারহোল্ডার হয়ে বাৎসরিক ব্যবসায়িক শেয়ারিংয়ে অংশ নিতে মাত্র ৫,০০০ টাকায় ১% শেয়ার কিনে আপনার আবেদন সম্পন্ন করুন।'
+                : 'Join RJ WORLD BD corporate equity ownership. Select your desired share percentage starting at ৳5,000 per 1% share to initiate an application.'}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link
@@ -852,7 +852,7 @@ export default function ShareholderDashboard() {
                   <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                     <span className="text-slate-400 block text-[11px]">Applied Shares</span>
                     <span className="font-bold text-slate-900">
-                      {transactions.sharePurchases[0].sharePercent || 1}% Equity (৳{Number(transactions.sharePurchases[0].totalAmount || 2000).toLocaleString()})
+                      {transactions.sharePurchases[0].sharePercent || 1}% Equity (৳{Number(transactions.sharePurchases[0].totalAmount || 5000).toLocaleString()})
                     </span>
                   </div>
                 </div>
@@ -932,7 +932,7 @@ export default function ShareholderDashboard() {
                   <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                     <span className="text-slate-400 block text-[11px]">Share Allocation</span>
                     <span className="font-bold text-slate-900">
-                      {transactions.sharePurchases[0].sharePercent || 1}% Equity (৳{Number(transactions.sharePurchases[0].totalAmount || 2000).toLocaleString()})
+                      {transactions.sharePurchases[0].sharePercent || 1}% Equity (৳{Number(transactions.sharePurchases[0].totalAmount || 5000).toLocaleString()})
                     </span>
                   </div>
                 </div>
@@ -1057,7 +1057,7 @@ export default function ShareholderDashboard() {
                       {summary?.approvedSharePercentage || 1}%
                     </div>
                     <p className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">
-                      {summary?.approvedSharePercentage || 1} units @ ৳2,000/1%
+                      {summary?.approvedSharePercentage || 1} units @ ৳5,000/1%
                     </p>
                   </div>
 
@@ -1068,7 +1068,7 @@ export default function ShareholderDashboard() {
                       <DollarSign className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
                     </div>
                     <div className="text-lg sm:text-2xl font-black text-slate-900">
-                      ৳{Number(summary?.totalAmountPaidForApprovedShares || 2000).toLocaleString()}
+                      ৳{Number(summary?.totalAmountPaidForApprovedShares || 5000).toLocaleString()}
                     </div>
                     <p className="text-[10px] sm:text-[11px] text-emerald-600 font-medium mt-0.5">
                       Verified & Fully Paid
@@ -1212,13 +1212,13 @@ export default function ShareholderDashboard() {
                       <span className="text-lg sm:text-xl font-black text-slate-900 block mt-1">
                         {summary?.approvedSharePercentage || 1} Units
                       </span>
-                      <span className="text-[10px] sm:text-[11px] text-slate-500 block mt-0.5">Rate: ৳2,000 / 1%</span>
+                      <span className="text-[10px] sm:text-[11px] text-slate-500 block mt-0.5">Rate: ৳5,000 / 1%</span>
                     </div>
 
                     <div className="p-3 sm:p-4 bg-slate-50 rounded-2xl border border-slate-200">
                       <span className="text-slate-400 block text-[10px] sm:text-[11px] font-medium">Total Capital Paid</span>
                       <span className="text-lg sm:text-xl font-black text-emerald-600 block mt-1">
-                        ৳{Number(summary?.totalAmountPaidForApprovedShares || 2000).toLocaleString()}
+                        ৳{Number(summary?.totalAmountPaidForApprovedShares || 5000).toLocaleString()}
                       </span>
                       <span className="text-[10px] sm:text-[11px] text-emerald-700 block mt-0.5">100% Verified Paid</span>
                     </div>
@@ -1242,7 +1242,7 @@ export default function ShareholderDashboard() {
                       <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
                         {language === 'bn'
                           ? `আপনার বর্তমান শেয়ার ${summary?.approvedSharePercentage || 1}%। আপনি যেকোনো সময় অতিরিক্ত শেয়ার ক্রয় করে মোট ইকুইটি ও লভ্যাংশ বৃদ্ধি করতে পারেন। নতুন শেয়ার আপনার বর্তমান শেয়ারের সাথে স্বয়ংক্রিয়ভাবে কিউমুলেটিভ বা যোগ হবে।`
-                          : `You currently hold ${summary?.approvedSharePercentage || 1}% equity. Purchase additional shares at ৳2,000/1% to increase your shareholding. All additional purchases are cumulative.`}
+                          : `You currently hold ${summary?.approvedSharePercentage || 1}% equity. Purchase additional shares at ৳5,000/1% to increase your shareholding. All additional purchases are cumulative.`}
                       </p>
                     </div>
 
@@ -1294,7 +1294,7 @@ export default function ShareholderDashboard() {
                                 <div>
                                   <span className="text-slate-400 block text-[10px]">Capital Paid</span>
                                   <span className="font-black text-emerald-600">
-                                    ৳{Number(p.totalAmount || ((p.sharePercent || 1) * 2000)).toLocaleString()}
+                                    ৳{Number(p.totalAmount || ((p.sharePercent || 1) * 5000)).toLocaleString()}
                                   </span>
                                 </div>
                                 <div>
@@ -1342,7 +1342,7 @@ export default function ShareholderDashboard() {
                                     {p.sharePercent || 1}% Equity ({p.shareUnits || p.sharePercent || 1} Units)
                                   </td>
                                   <td className="py-3 px-3.5 font-black text-emerald-600">
-                                    ৳{Number(p.totalAmount || ((p.sharePercent || 1) * 2000)).toLocaleString()}
+                                    ৳{Number(p.totalAmount || ((p.sharePercent || 1) * 5000)).toLocaleString()}
                                   </td>
                                   <td className="py-3 px-3.5 font-semibold text-slate-700">
                                     {p.paymentMethod || 'MFS'}
@@ -1667,7 +1667,7 @@ export default function ShareholderDashboard() {
                               <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-200">
                                 <div>
                                   <span className="text-slate-400 block text-[10px]">Amount</span>
-                                  <span className="font-black text-emerald-600">৳{Number(p.totalAmount || 2000).toLocaleString()}</span>
+                                  <span className="font-black text-emerald-600">৳{Number(p.totalAmount || 5000).toLocaleString()}</span>
                                 </div>
                                 <div>
                                   <span className="text-slate-400 block text-[10px]">Method</span>
@@ -1717,7 +1717,7 @@ export default function ShareholderDashboard() {
                                   {new Date(p.submissionTimestamp || p.createdAt || Date.now()).toLocaleDateString('en-GB')}
                                 </td>
                                 <td className="py-2.5 px-3 font-bold text-primary-main">{p.sharePercent}%</td>
-                                <td className="py-2.5 px-3 font-mono font-bold">৳{Number(p.totalAmount || 2000).toLocaleString()}</td>
+                                <td className="py-2.5 px-3 font-mono font-bold">৳{Number(p.totalAmount || 5000).toLocaleString()}</td>
                                 <td className="py-2.5 px-3">{p.paymentMethod || 'bKash'}</td>
                                 <td className="py-2.5 px-3">
                                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -2242,7 +2242,7 @@ export default function ShareholderDashboard() {
                         <span>{language === 'bn' ? 'অতিরিক্ত শেয়ার সংখ্যা নির্বাচন করুন' : 'Select Additional Shares'}</span>
                       </label>
                       <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                        ৳2,000 / 1%
+                        ৳5,000 / 1%
                       </span>
                     </div>
 
@@ -2285,7 +2285,7 @@ export default function ShareholderDashboard() {
                         placeholder="Custom %"
                       />
                       <span className="absolute right-3 top-2 text-[11px] font-bold text-slate-500">
-                        {increaseShares}% Equity (৳{(increaseShares * 2000).toLocaleString()})
+                        {increaseShares}% Equity (৳{(increaseShares * 5000).toLocaleString()})
                       </span>
                     </div>
                   </div>
@@ -2318,7 +2318,7 @@ export default function ShareholderDashboard() {
                     </div>
                     <div className="flex justify-between items-center pt-1 text-[11px] text-slate-300">
                       <span>প্রদেয় অর্থ (Additional Payable):</span>
-                      <span className="font-black text-emerald-400 text-xs sm:text-sm">৳{(increaseShares * 2000).toLocaleString()}</span>
+                      <span className="font-black text-emerald-400 text-xs sm:text-sm">৳{(increaseShares * 5000).toLocaleString()}</span>
                     </div>
                   </div>
 
@@ -2344,8 +2344,8 @@ export default function ShareholderDashboard() {
                     <Coins className="w-4 h-4" />
                     <span>
                       {language === 'bn'
-                        ? `পেমেন্টে এগিয়ে যান • ৳${(increaseShares * 2000).toLocaleString()}`
-                        : `Proceed to Payment • ৳${(increaseShares * 2000).toLocaleString()}`}
+                        ? `পেমেন্টে এগিয়ে যান • ৳${(increaseShares * 5000).toLocaleString()}`
+                        : `Proceed to Payment • ৳${(increaseShares * 5000).toLocaleString()}`}
                     </span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -2363,7 +2363,7 @@ export default function ShareholderDashboard() {
       <PaymentMethodSelectionModal
         isOpen={showPaymentSelectionModal}
         onClose={() => setShowPaymentSelectionModal(false)}
-        amount={increaseShares * 2000}
+        amount={increaseShares * 5000}
         paymentType="shareholder_increase_shares"
         invoiceId={currentInvoiceId}
         isSubmitting={increaseSubmitting}
@@ -2396,7 +2396,7 @@ export default function ShareholderDashboard() {
           setPaymentErrorMessage('');
           setShowPaymentSelectionModal(true);
         }}
-        amount={increaseShares * 2000}
+        amount={increaseShares * 5000}
         invoiceId={currentInvoiceId}
         bkashNumber="01864670673"
         isSubmitting={increaseSubmitting}
@@ -2418,7 +2418,7 @@ export default function ShareholderDashboard() {
           setPaymentErrorMessage('');
           setShowPaymentSelectionModal(true);
         }}
-        amount={increaseShares * 2000}
+        amount={increaseShares * 5000}
         invoiceId={currentInvoiceId}
         nagadNumber="01864670673"
         isSubmitting={increaseSubmitting}
@@ -2440,7 +2440,7 @@ export default function ShareholderDashboard() {
           setPaymentErrorMessage('');
           setShowPaymentSelectionModal(true);
         }}
-        amount={increaseShares * 2000}
+        amount={increaseShares * 5000}
         invoiceId={currentInvoiceId}
         rocketNumber="01864670673"
         isSubmitting={increaseSubmitting}
@@ -2462,7 +2462,7 @@ export default function ShareholderDashboard() {
           setPaymentErrorMessage('');
           setShowPaymentSelectionModal(true);
         }}
-        amount={increaseShares * 2000}
+        amount={increaseShares * 5000}
         invoiceId={currentInvoiceId}
         upayNumber="01864670673"
         isSubmitting={increaseSubmitting}

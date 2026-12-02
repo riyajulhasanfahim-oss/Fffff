@@ -44,7 +44,7 @@ export default function SharePurchaseCertificateModal({
 
   // Presets required by Task 1: 1%, 2%, 5%, 10%, 15%, 20%, 25%
   const PRESET_OPTIONS = [1, 2, 5, 10, 15, 20, 25];
-  const PRICE_PER_PERCENT = 2000;
+  const PRICE_PER_PERCENT = 5000;
   const MAX_PURCHASE_LIMIT = Math.min(25, availableShares);
 
   // Form Fields
@@ -416,7 +416,7 @@ export default function SharePurchaseCertificateModal({
                       <span>{language === 'bn' ? '১. শেয়ারের পরিমাণ নির্বাচন করুন' : '1. Select Share Percentage'}</span>
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Fixed Rate: ৳2,000 per 1% share • Available shares: {availableShares}%
+                      Fixed Rate: ৳5,000 per 1% share • Available shares: {availableShares}%
                     </p>
                   </div>
 
@@ -475,7 +475,7 @@ export default function SharePurchaseCertificateModal({
                     {/* Automatic Calculation Card (TASK 2) */}
                     <div className="sm:w-64 bg-white p-3.5 rounded-xl border border-sky-200 shadow-2xs">
                       <div className="text-[11px] text-slate-500 font-semibold mb-1 flex justify-between">
-                        <span>Rate: ৳2,000 / 1%</span>
+                        <span>Rate: ৳5,000 / 1%</span>
                         <span>{shareUnits} Unit{shareUnits > 1 ? 's' : ''}</span>
                       </div>
                       <div className="flex justify-between items-baseline">
@@ -485,7 +485,7 @@ export default function SharePurchaseCertificateModal({
                         </span>
                       </div>
                       <div className="text-[10px] text-slate-400 text-right mt-0.5">
-                        {selectedPercent}% × ৳2,000 = ৳{totalAmount.toLocaleString()}
+                        {selectedPercent}% × ৳5,000 = ৳{totalAmount.toLocaleString()}
                       </div>
                     </div>
                   </div>
@@ -608,7 +608,7 @@ export default function SharePurchaseCertificateModal({
                   </div>
                   <div className="bg-white/5 p-3 rounded-xl border border-white/10">
                     <span className="text-[11px] text-slate-300 block">1% Share Rate</span>
-                    <span className="text-lg font-black text-sky-300">৳2,000</span>
+                    <span className="text-lg font-black text-sky-300">৳5,000</span>
                   </div>
                   <div className="bg-white/5 p-3 rounded-xl border border-white/10">
                     <span className="text-[11px] text-slate-300 block">Number of Units</span>
@@ -803,7 +803,7 @@ export default function SharePurchaseCertificateModal({
                             {selectedPercent}% Share
                           </td>
                           <td className="py-3 px-3 font-semibold text-slate-700">
-                            ৳2,000 / 1%
+                            ৳5,000 / 1%
                           </td>
                           <td className="py-3 px-3 font-semibold text-slate-700">
                             {shareUnits} Unit{shareUnits > 1 ? 's' : ''}
@@ -904,7 +904,7 @@ export default function SharePurchaseCertificateModal({
                   </div>
                   <div className="flex justify-between text-xs py-1 text-slate-600">
                     <span>Rate Per 1% Share:</span>
-                    <span className="font-semibold text-slate-800">৳2,000</span>
+                    <span className="font-semibold text-slate-800">৳5,000</span>
                   </div>
                   <div className="flex justify-between text-xs py-1 text-slate-600">
                     <span>Total 1% Share Units:</span>

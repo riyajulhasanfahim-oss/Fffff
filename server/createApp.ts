@@ -4320,9 +4320,9 @@ app.use((req, res, next) => {
           userId,
           applicantName,
           sharePercent,
-          sharePrice: 2000,
+          sharePrice: 5000,
           shareUnits: sharePercent,
-          totalAmount: sharePercent * 2000,
+          totalAmount: sharePercent * 5000,
           paymentStatus: 'Approved',
           status: 'approved',
           transactionId: cleanTrx,
@@ -4336,7 +4336,7 @@ app.use((req, res, next) => {
           userId,
           shareholderName: applicantName,
           activeSharesPercent: sharePercent,
-          portfolioValue: sharePercent * 2000,
+          portfolioValue: sharePercent * 5000,
           status: 'active_shareholder',
           lastVerifiedAt: now,
           updatedAt: now
@@ -4413,7 +4413,7 @@ app.use((req, res, next) => {
         }
       } catch (_) {}
 
-      const pricePerPercent = 2000;
+      const pricePerPercent = 5000;
       const totalAvailableShares = Number(adminConfig?.availableShares) || 40; // Default 40% public equity pool
       const maxSinglePurchasePercent = Number(adminConfig?.maxSinglePurchasePercent) || 25;
       const minPurchasePercent = 1;
@@ -4537,7 +4537,7 @@ app.use((req, res, next) => {
       }
 
       // Authoritative financial calculations on the trusted backend
-      const unitPrice = 2000;
+      const unitPrice = 5000;
       const totalAmount = parsedPercent * unitPrice;
       const shareUnits = parsedPercent;
       const now = Date.now();
@@ -4647,7 +4647,7 @@ app.use((req, res, next) => {
       if (isNaN(parsedPercent) || parsedPercent < 1) {
         return res.status(400).json({ success: false, error: 'Valid share percentage is required.' });
       }
-      const sharePrice = 2000;
+      const sharePrice = 5000;
       const totalAmount = parsedPercent * sharePrice;
       const submissionTimestamp = Date.now();
 
@@ -5258,7 +5258,7 @@ app.use((req, res, next) => {
       const totalApprovedSharePercent = approvedApps.reduce((sum, a) => sum + (Number(a.sharePercent) || 0), 0);
       const remainingAvailableSharePercent = Math.max(0, totalAuthorizedSharePercent - totalApprovedSharePercent);
 
-      const totalVerifiedSharePayments = totalApprovedSharePercent * 2000;
+      const totalVerifiedSharePayments = totalApprovedSharePercent * 5000;
       const totalPendingPayments = pendingApps.reduce((sum, a) => sum + (Number(a.totalAmount) || 0), 0);
 
       // Revenue Sources Calculation
@@ -5317,7 +5317,7 @@ app.use((req, res, next) => {
             shareholderId: `RJ-SH-${a.userId.slice(0, 8).toUpperCase()}`,
             shareholderName: a.applicantName || a.fullName || 'Verified Shareholder',
             activeSharesPercent: Number(a.sharePercent) || 1,
-            portfolioValue: Number(a.totalAmount) || ((Number(a.sharePercent) || 1) * 2000),
+            portfolioValue: Number(a.totalAmount) || ((Number(a.sharePercent) || 1) * 5000),
             status: suspendedMap[a.userId] ? 'suspended' : 'active_shareholder',
             lastVerifiedAt: a.verifiedAt || a.updatedAt || a.submissionTimestamp || Date.now(),
             phone: a.phone || a.payerMobile || '',
@@ -5352,7 +5352,7 @@ app.use((req, res, next) => {
                   shareholderId: fields.shareholderId || `RJ-SH-${uId.slice(0, 8).toUpperCase()}`,
                   shareholderName: fields.shareholderName || fields.applicantName || 'Verified Shareholder',
                   activeSharesPercent: Number(fields.activeSharesPercent || 1),
-                  portfolioValue: Number(fields.portfolioValue || (Number(fields.activeSharesPercent || 1) * 2000)),
+                  portfolioValue: Number(fields.portfolioValue || (Number(fields.activeSharesPercent || 1) * 5000)),
                   status: suspendedMap[uId] ? 'suspended' : (fields.status || 'active_shareholder'),
                   lastVerifiedAt: fields.lastVerifiedAt || fields.verifiedAt || Date.now(),
                   phone: fields.phone || fields.mobile || '',
@@ -5379,7 +5379,7 @@ app.use((req, res, next) => {
           totalPendingPayments,
           totalApprovedCommissionLiabilities,
           totalCommissionAlreadyPaid,
-          pricePerPercent: 2000
+          pricePerPercent: 5000
         },
         revenueBreakdown: {
           resellerRevenue: resellerRev,
@@ -5708,7 +5708,7 @@ app.use((req, res, next) => {
           userId: existing.userId,
           shareholderName: existing.applicantName,
           activeSharesPercent: userTotalPercent,
-          portfolioValue: userTotalPercent * 2000,
+          portfolioValue: userTotalPercent * 5000,
           status: 'active_shareholder',
           lastVerifiedAt: now,
           updatedAt: now
@@ -5757,7 +5757,7 @@ app.use((req, res, next) => {
             userId: existing.userId,
             shareholderName: existing.applicantName,
             activeSharesPercent: userTotalPercent,
-            portfolioValue: userTotalPercent * 2000,
+            portfolioValue: userTotalPercent * 5000,
             status: 'active_shareholder',
             lastVerifiedAt: now,
             updatedAt: now
@@ -5772,7 +5772,7 @@ app.use((req, res, next) => {
             userId: existing.userId,
             shareholderName: existing.applicantName,
             activeSharesPercent: userTotalPercent,
-            portfolioValue: userTotalPercent * 2000,
+            portfolioValue: userTotalPercent * 5000,
             status: 'active_shareholder',
             lastVerifiedAt: now,
             updatedAt: now
@@ -5801,7 +5801,7 @@ app.use((req, res, next) => {
           type: 'share_purchase_credit',
           status: 'verified',
           reference: applicationId,
-          notes: `Verified share purchase of ${existing.sharePercent}% at ৳2,000/1% rate.`,
+          notes: `Verified share purchase of ${existing.sharePercent}% at ৳5,000/1% rate.`,
           timestamp: now,
           createdBy: adminEmail
         });
@@ -6378,7 +6378,7 @@ app.use((req, res, next) => {
             userId: authenticatedUid,
             shareholderName: approvedApps[0]?.applicantName || portfolio?.shareholderName || 'Valued Shareholder',
             activeSharesPercent: totalApprovedPercent,
-            portfolioValue: totalApprovedPercent * 2000,
+            portfolioValue: totalApprovedPercent * 5000,
             status: 'active_shareholder',
             lastVerifiedAt: approvedApps[0]?.verifiedAt || Date.now(),
             updatedAt: Date.now()
@@ -6397,7 +6397,7 @@ app.use((req, res, next) => {
 
       // 4. Calculate Equity & Investment
       const approvedSharePercentage = approvedApps.reduce((sum, a) => sum + (Number(a.sharePercent) || 0), 0) || (Number(portfolio?.activeSharesPercent) || 0);
-      const totalAmountPaidForApprovedShares = approvedSharePercentage * 2000;
+      const totalAmountPaidForApprovedShares = approvedSharePercentage * 5000;
 
       // 5. Fetch Real Revenue Sources from Verified Database Records (Task 3)
       // Category 1: Reseller Registration Fees
@@ -6597,7 +6597,7 @@ app.use((req, res, next) => {
           address: latestApproved.address || '',
           shareholderId,
           approvedSharePercentage: certPct,
-          verifiedPurchaseAmount: totalAmountPaidForApprovedShares || (certPct * 2000),
+          verifiedPurchaseAmount: totalAmountPaidForApprovedShares || (certPct * 5000),
           shareUnits: certPct,
           issueDate: latestApproved.verifiedAt || latestApproved.updatedAt || portfolio?.lastVerifiedAt || Date.now(),
           signatoryTitle: 'Authorized Corporate Signatory',

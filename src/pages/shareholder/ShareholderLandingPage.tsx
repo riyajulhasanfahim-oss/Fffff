@@ -35,7 +35,7 @@ export default function ShareholderLandingPage() {
   const [sharePercent, setSharePercent] = useState<number>(1);
   const [customPercentInput, setCustomPercentInput] = useState<string>('1');
   const [availableShares, setAvailableShares] = useState<number>(40);
-  const pricePerPercent = 2000;
+  const pricePerPercent = 5000;
   const totalPrice = sharePercent * pricePerPercent;
 
   // Presets required by Task 1: 1%, 2%, 5%, 10%, 15%, 20%, 25%
@@ -181,7 +181,7 @@ export default function ShareholderLandingPage() {
                     {language === 'bn' ? 'শেয়ার মূল্য' : 'Official Share Price'}
                   </div>
                   <div className="text-xl sm:text-3xl font-black text-white flex items-baseline gap-1">
-                    <span>৳2,000</span>
+                    <span>৳5,000</span>
                     <span className="text-xs sm:text-sm font-medium text-sky-300">
                       {language === 'bn' ? '/ প্রতি ১% শেয়ার' : 'per 1% share'}
                     </span>
@@ -261,8 +261,8 @@ export default function ShareholderLandingPage() {
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 {language === 'bn'
-                  ? 'প্রতি ১% শেয়ারের স্থির মূল্য ৳২,০০০ টাকা। প্রিসেট অপশন বেছে নিন অথবা কাস্টম শতাংশ প্রদান করুন।'
-                  : 'Fixed nominal share price is ৳2,000 per 1% share. Choose presets or enter your custom percentage.'}
+                  ? 'প্রতি ১% শেয়ারের স্থির মূল্য ৳৫,০০০ টাকা। প্রিসেট অপশন বেছে নিন অথবা কাস্টম শতাংশ প্রদান করুন।'
+                  : 'Fixed nominal share price is ৳5,000 per 1% share. Choose presets or enter your custom percentage.'}
               </p>
             </div>
 
@@ -271,7 +271,7 @@ export default function ShareholderLandingPage() {
                 <span className="text-[11px] sm:text-xs text-slate-500 font-semibold block">
                   {language === 'bn' ? '১% শেয়ারের মূল্য' : '1% Share Price'}
                 </span>
-                <span className="text-xl sm:text-2xl font-black text-primary-main">৳2,000</span>
+                <span className="text-xl sm:text-2xl font-black text-primary-main">৳5,000</span>
               </div>
               <div className="w-px h-8 bg-slate-200"></div>
               <div className="text-left">
@@ -309,7 +309,7 @@ export default function ShareholderLandingPage() {
                     }`}
                   >
                     <div>{pct}%</div>
-                    <div className="text-[9px] sm:text-[10px] font-normal opacity-85">৳{(pct * 2).toLocaleString()}k</div>
+                    <div className="text-[9px] sm:text-[10px] font-normal opacity-85">৳{(pct * 5).toLocaleString()}k</div>
                   </button>
                 ))}
               </div>
@@ -341,7 +341,7 @@ export default function ShareholderLandingPage() {
                   <div>
                     <span className="text-[10px] sm:text-[11px] text-slate-500 font-semibold block">Calculation Breakdown</span>
                     <div className="text-xs text-slate-800 font-medium">
-                      <span className="font-bold text-primary-main">{sharePercent}%</span> × ৳2,000 = <span className="font-bold">{sharePercent} Share Units</span>
+                      <span className="font-bold text-primary-main">{sharePercent}%</span> × ৳5,000 = <span className="font-bold">{sharePercent} Share Units</span>
                     </div>
                   </div>
 
@@ -364,7 +364,7 @@ export default function ShareholderLandingPage() {
                 <div className="text-lg sm:text-2xl font-black">
                   {sharePercent}% {language === 'bn' ? 'কোম্পানি শেয়ার' : 'Company Share'}
                   <span className="text-slate-400 font-normal text-xs sm:text-sm ml-1.5 sm:ml-2">
-                    ({sharePercent} × ৳2,000 = {sharePercent} units)
+                    ({sharePercent} × ৳5,000 = {sharePercent} units)
                   </span>
                 </div>
               </div>
@@ -418,11 +418,11 @@ export default function ShareholderLandingPage() {
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed flex-grow">
                 {language === 'bn'
-                  ? 'আপনার বাজেট অনুযায়ী প্রতি ১% এর মূল্য ২,০০০ টাকা হারে কাক্সিক্ষত শেয়ার পরিমাণ নির্ধারণ করুন।'
-                  : 'Choose the percentage of company equity you wish to purchase at ৳2,000 per 1% share.'}
+                  ? 'আপনার বাজেট অনুযায়ী প্রতি ১% এর মূল্য ৫,০০০ টাকা হারে কাক্সিক্ষত শেয়ার পরিমাণ নির্ধারণ করুন।'
+                  : 'Choose the percentage of company equity you wish to purchase at ৳5,000 per 1% share.'}
               </p>
               <div className="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-primary-main flex items-center gap-1">
-                <span>৳2,000 / 1%</span>
+                <span>৳5,000 / 1%</span>
               </div>
             </div>
 
@@ -538,8 +538,8 @@ export default function ShareholderLandingPage() {
             </h3>
             <p className="text-sky-100 text-xs sm:text-sm mb-6 max-w-lg mx-auto">
               {language === 'bn'
-                ? 'মাত্র ৳২,০০০ টাকায় ১% শেয়ার নিয়ে আরজে ওয়ার্ল্ড বিডি-এর অগ্রযাত্রায় অংশ নিন।'
-                : 'Begin your partnership journey today starting at ৳2,000 per 1% share.'}
+                ? 'মাত্র ৳৫,০০০ টাকায় ১% শেয়ার নিয়ে আরজে ওয়ার্ল্ড বিডি-এর অগ্রযাত্রায় অংশ নিন।'
+                : 'Begin your partnership journey today starting at ৳5,000 per 1% share.'}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <button

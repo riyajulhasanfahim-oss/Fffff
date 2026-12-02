@@ -114,7 +114,7 @@ export default function ShareholderPaymentPage() {
                   applicationId: pending.id || pending.applicationId || currentInvoiceId,
                   transactionId: pending.transactionId || '',
                   paymentMethod: pending.paymentMethod || 'bKash',
-                  amount: Number(pending.totalAmount || 2000),
+                  amount: Number(pending.totalAmount || 5000),
                   payerMobile: pending.payerMobile || pending.phone || '',
                   submittedAt: pending.submissionTimestamp || pending.createdAt || Date.now()
                 });
@@ -151,9 +151,9 @@ export default function ShareholderPaymentPage() {
             phone: draft.phone || userData?.phone || '',
             email: draft.email || user.email || '',
             sharePercent: percent,
-            unitPrice: 2000,
+            unitPrice: 5000,
             shareUnits: percent,
-            totalAmount: percent * 2000
+            totalAmount: percent * 5000
           });
         } else {
           // Default fallback application
@@ -167,9 +167,9 @@ export default function ShareholderPaymentPage() {
             phone: userData?.phone || '',
             email: user.email || '',
             sharePercent: 1,
-            unitPrice: 2000,
+            unitPrice: 5000,
             shareUnits: 1,
-            totalAmount: 2000
+            totalAmount: 5000
           });
         }
       } catch (_) {}
@@ -225,7 +225,7 @@ export default function ShareholderPaymentPage() {
     };
   }, [pendingPaymentInfo, user, navigate, language]);
 
-  const payableAmount = application?.totalAmount || (application?.sharePercent ? application.sharePercent * 2000 : 2000);
+  const payableAmount = application?.totalAmount || (application?.sharePercent ? application.sharePercent * 5000 : 5000);
 
   const handleCopyAmount = () => {
     const amt = String(payableAmount);
@@ -424,7 +424,7 @@ export default function ShareholderPaymentPage() {
           phone: application?.phone || payerMobile || userData?.phone || '',
           email: application?.email || user.email || '',
           sharePercent: application?.sharePercent || 1,
-          sharePrice: 2000,
+          sharePrice: 5000,
           shareUnits: application?.sharePercent || 1,
           totalAmount: payableAmount,
           paymentMethod: formattedMethod,
@@ -735,7 +735,7 @@ export default function ShareholderPaymentPage() {
                 <span className="text-xs font-semibold text-slate-600">Company Share ({application.sharePercent || 1} units)</span>
               </div>
               <span className="text-[11px] text-slate-500 block mt-0.5">
-                Rate: ৳2,000 per 1% share unit
+                Rate: ৳5,000 per 1% share unit
               </span>
             </div>
 
