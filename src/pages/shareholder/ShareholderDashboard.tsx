@@ -19,6 +19,7 @@ import {
 } from '../../services/shareholderFirestoreService';
 import { verifyPaymentAutomatic, type VerificationResult } from '../../services/automaticPaymentVerificationService';
 import OfficialShareCertificateModal, { CertificateData } from '../../components/shareholder/OfficialShareCertificateModal';
+import DigitalInitiativesSection from '../../components/shareholder/DigitalInitiativesSection';
 import PaymentMethodSelectionModal from '../../components/checkout/PaymentMethodSelectionModal';
 import BkashPaymentModal from '../../components/checkout/BkashPaymentModal';
 import NagadPaymentModal from '../../components/checkout/NagadPaymentModal';
@@ -762,6 +763,9 @@ export default function ShareholderDashboard() {
             <span className="hidden sm:inline">{language === 'bn' ? 'রিফ্রেশ' : 'Refresh'}</span>
           </button>
         </div>
+
+        {/* Our Success & Digital Initiatives Showcase */}
+        <DigitalInitiativesSection />
 
         {/* =========================================================================
             STATE 1: NO SHAREHOLDER APPLICATION FOUND

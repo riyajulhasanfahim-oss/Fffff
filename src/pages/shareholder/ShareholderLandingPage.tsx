@@ -5,6 +5,7 @@ import Footer from '../../components/layout/Footer';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../components/common/LanguageProvider';
 import SharePurchaseCertificateModal from '../../components/shareholder/SharePurchaseCertificateModal';
+import DigitalInitiativesSection from '../../components/shareholder/DigitalInitiativesSection';
 import { 
   Building2, 
   TrendingUp, 
@@ -136,6 +137,9 @@ export default function ShareholderLandingPage() {
             {language === 'bn' ? 'কোম্পানি শেয়ার' : 'Company Share'}
           </span>
         </div>
+
+        {/* Our Success & Digital Initiatives Showcase */}
+        <DigitalInitiativesSection />
 
         {/* Hero Section with RJ WORLD BD Branding */}
         <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 shadow-xl relative overflow-hidden mb-6 sm:mb-8 border border-slate-700/50">
