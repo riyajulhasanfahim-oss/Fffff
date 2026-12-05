@@ -438,7 +438,7 @@ export default function ProductVariantManager({
                       )}
 
                       <a
-                        href="https://digantstudio.in/image-to-link.html"
+                        href="https://postimages.org/"
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Upload color-specific image"
@@ -475,7 +475,7 @@ export default function ProductVariantManager({
                           className="text-[10px] text-gray-600 bg-gray-50 border border-gray-200 rounded px-1.5 py-0.5 w-full focus:bg-white focus:outline-none"
                         />
                         <a
-                          href="https://digantstudio.in/image-to-link.html"
+                          href="https://postimages.org/"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-[10px] bg-slate-100 text-slate-700 hover:bg-slate-200 px-2 py-0.5 rounded cursor-pointer shrink-0 font-medium no-underline inline-block"

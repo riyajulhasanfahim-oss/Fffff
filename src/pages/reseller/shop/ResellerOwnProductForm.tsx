@@ -108,7 +108,7 @@ export default function ResellerOwnProductForm({ resellerId, onClose, onSuccess 
               { label: 'Image 2 URL', value: image2, setter: setImage2, required: false },
               { label: 'Image 3 URL', value: image3, setter: setImage3, required: false },
             ].map((img, idx) => (
-              <div key={idx} className="flex gap-4 items-start">
+              <div key={idx} className="flex gap-2 items-center">
                 <div className="flex-1">
                   <input
                     type="url"
@@ -119,8 +119,17 @@ export default function ResellerOwnProductForm({ resellerId, onClose, onSuccess 
                     required={img.required}
                   />
                 </div>
+                <a
+                  href="https://postimages.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 flex items-center justify-center px-3 py-2 bg-slate-50 border border-slate-200 text-slate-700 rounded-lg cursor-pointer hover:bg-slate-100 transition-colors font-medium text-xs no-underline"
+                >
+                  <Upload className="w-3.5 h-3.5 mr-1" />
+                  <span>Upload</span>
+                </a>
                 {img.value && (
-                  <div className="relative w-16 h-16 rounded-lg border border-gray-200 overflow-hidden shrink-0 bg-gray-50">
+                  <div className="relative w-12 h-12 rounded-lg border border-gray-200 overflow-hidden shrink-0 bg-gray-50">
                     <img src={img.value} alt={`Preview ${idx + 1}`} className="w-full h-full object-cover" onError={(e) => (e.currentTarget.src = 'https://placehold.co/100x100?text=Error')} />
                     <button
                       type="button"

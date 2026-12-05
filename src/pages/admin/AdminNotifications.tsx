@@ -775,7 +775,7 @@ export default function AdminNotifications() {
 
                     <div className="flex items-center gap-2">
                       <a
-                        href="https://digantstudio.in/image-to-link.html"
+                        href="https://postimages.org/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-semibold text-slate-700 cursor-pointer transition-colors no-underline"

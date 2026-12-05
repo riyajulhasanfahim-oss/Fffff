@@ -356,7 +356,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
           )}
         </div>
         <a
-          href="https://digantstudio.in/image-to-link.html"
+          href="https://postimages.org/"
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 flex items-center justify-center px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-slate-700 rounded-lg cursor-pointer hover:bg-slate-100 transition-colors font-medium text-xs no-underline"
